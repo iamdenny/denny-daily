@@ -20,9 +20,18 @@ export function safePage(raw) {
 export function validMeasurement(id) {
   return /^G-[A-Z0-9]{6,15}$/.test(id || "");
 }
-export function quizPayload(event, choice, loaded, url, language) {
+const STREAK_BUCKETS = ["0", "1", "2-6", "7-29", "30+"];
+export function quizPayload(event, choice, loaded, url, language, extra = {}) {
   if (choice !== "granted" || !loaded || !["start_quiz", "finish_quiz"].includes(event)) return null;
-  return { event, params: { tool: "daily", page_location: safePage(url), language } };
+  const params = { tool: "daily", page_location: safePage(url), language };
+  // Only aggregate numbers leave the browser: score count and streak bucket.
+  if (event === "finish_quiz") {
+    if (Number.isInteger(extra.score) && extra.score >= 0 && extra.score <= 5)
+      params.score = extra.score;
+    if (STREAK_BUCKETS.includes(extra.streak_bucket))
+      params.streak_bucket = extra.streak_bucket;
+  }
+  return { event, params };
 }
 if (typeof document !== "undefined") {
   const config = JSON.parse(document.querySelector("#ad-config").textContent),
@@ -34,8 +43,8 @@ if (typeof document !== "undefined") {
     window.dataLayer ||= [];
     window.dataLayer.push(arguments);
   }
-  window.dennyTrack = (event) => {
-    const payload = quizPayload(event, choice, loaded, location.href, document.documentElement.lang);
+  window.dennyTrack = (event, extra) => {
+    const payload = quizPayload(event, choice, loaded, location.href, document.documentElement.lang, extra);
     if (payload) send("event", payload.event, payload.params);
   };
   function apply() {

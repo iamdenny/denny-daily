@@ -34,7 +34,7 @@ const descKey = {
   print:
     "Make bingo cards, solvable mazes and English word searches. Customize, share and print in your browser.",
   daily:
-    "Five new flags each UTC day. Learn country names in your language and practice by region without changing your daily streak.",
+    "Five new flags each day at midnight Korea time. Learn country names in your language and practice by region without changing your daily streak.",
   compare:
     "Explore sourced measurements with proportional shapes, exact ratios and downloadable SVG images. Choose a pair or enter your own reference.",
 }[s.slug];

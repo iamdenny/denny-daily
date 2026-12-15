@@ -64,3 +64,13 @@ test("quiz milestones require consent and omit answer and share-link data", () =
     event, params: { tool: "daily", page_location: "https://daily.iamdenny.com/ko/", language: "ko" }
   });
 });
+test("finish_quiz carries only score count and streak bucket", () => {
+  const url = "https://daily.iamdenny.com/ko/";
+  assert.deepEqual(
+    quizPayload("finish_quiz", "granted", true, url, "ko", { score: 4, streak_bucket: "7-29", answer: "JP" }),
+    { event: "finish_quiz", params: { tool: "daily", page_location: url, language: "ko", score: 4, streak_bucket: "7-29" } });
+  const bad = quizPayload("finish_quiz", "granted", true, url, "ko", { score: 9, streak_bucket: "999" });
+  assert(!("score" in bad.params) && !("streak_bucket" in bad.params));
+  const start = quizPayload("start_quiz", "granted", true, url, "ko", { score: 4, streak_bucket: "1" });
+  assert(!("score" in start.params));
+});

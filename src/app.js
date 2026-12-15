@@ -1,11 +1,11 @@
 import { packs } from "./packs.js";
 import { t, locale, country, preset } from "./i18n.js";
-import { challenge, emoji, utcDay, validAnswers, stats } from "./logic.js";
+import { challenge, emoji, editionDay, validAnswers, stats, streakBucket, shareText } from "./logic.js";
 const practice = packs.find((p) => p.id === preset.pack);
 const makeChallenge = (day) => challenge(day, practice?.codes, practice?.focusCode);
 const $ = (s) => document.querySelector(s),
   key = "denny-daily-v1";
-let day = utcDay(),
+let day = editionDay(),
   questions = makeChallenge(day),
   state = { history: {}, day, answers: [] },
   reveal = false;
@@ -38,7 +38,7 @@ function save() {
 }
 function syncDay() {
   if (practice) return true;
-  const now = utcDay();
+  const now = editionDay();
   if (now !== day) {
     day = now;
     questions = makeChallenge(day);
@@ -128,17 +128,28 @@ function render() {
 }
 $("#next").addEventListener("click", () => {
   if (!syncDay() || !reveal) return;
-  if (state.answers.length === 5) window.dennyTrack?.("finish_quiz");
+  if (state.answers.length === 5) {
+    const score = state.answers.filter((a, i) => a === questions[i].country[0]).length;
+    const streak = stats({ ...state.history, [day]: score }, day).streak;
+    window.dennyTrack?.("finish_quiz", { score, streak_bucket: streakBucket(streak) });
+  }
   reveal = false;
   render();
   if (state.answers.length < 5) $("#answers button").focus();
   else $("#share").focus();
 });
 $("#share").addEventListener("click", async () => {
-  const score = state.answers.filter(
-    (a, i) => a === questions[i].country[0],
-  ).length;
-  const text = `Denny Daily · ${day}\n${state.answers.map((a, i) => (a === questions[i].country[0] ? "🟩" : "⬜")).join("")} ${score}/5\n${location.origin}${location.pathname}`;
+  const streak = stats(state.history, day).streak;
+  const text = shareText({
+    day,
+    answers: state.answers,
+    correct: questions.map((q) => q.country[0]),
+    streakLabel:
+      !practice && streak > 0
+        ? t("🔥 {streak}-day streak", { streak })
+        : "",
+    url: location.origin + location.pathname,
+  });
   try {
     await navigator.clipboard.writeText(text);
     $("#share-status").textContent = t("Score copied. Send it to a friend!");
@@ -151,7 +162,7 @@ $("#reset").addEventListener("click", () => {
     !confirm(t("Clear all daily scores and progress stored in this browser?"))
   )
     return;
-  state = { history: {}, day: utcDay(), answers: [] };
+  state = { history: {}, day: editionDay(), answers: [] };
   day = state.day;
   questions = makeChallenge(day);
   reveal = false;

@@ -52,6 +52,28 @@ export function emoji(code) {
 export function utcDay(date = new Date()) {
   return date.toISOString().slice(0, 10);
 }
+// Daily edition boundary: midnight Korea time (UTC+9, no DST), so the
+// edition label is the KST calendar date and everyone worldwide still
+// gets the same five flags for a given label.
+export function editionDay(date = new Date()) {
+  return utcDay(new Date(date.getTime() + 9 * 3600000));
+}
+export function streakBucket(streak) {
+  if (!Number.isInteger(streak) || streak <= 0) return "0";
+  if (streak === 1) return "1";
+  if (streak <= 6) return "2-6";
+  if (streak <= 29) return "7-29";
+  return "30+";
+}
+// Wordle-style share text: pattern + score + streak only, never answers.
+export function shareText({ day, answers, correct, streakLabel, url }) {
+  const score = answers.filter((a, i) => a === correct[i]).length;
+  const pattern = answers.map((a, i) => (a === correct[i] ? "🟩" : "🟥")).join("");
+  const lines = [`Denny Daily · ${day}`, `${pattern} ${score}/${correct.length}`];
+  if (streakLabel) lines.push(streakLabel);
+  lines.push(url);
+  return lines.join("\n");
+}
 function random(seed) {
   let s = seed >>> 0;
   return () => {

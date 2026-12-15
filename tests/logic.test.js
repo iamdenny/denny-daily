@@ -31,3 +31,16 @@ test("UTC boundary and malformed saved answers", () => {
   assert.deepEqual(validAnswers(["XX"], challenge("2026-10-22")), []);
   assert.deepEqual(validAnswers({}, challenge("2026-10-22")), []);
 });
+test("edition boundary is midnight Korea time", async () => {
+  const { editionDay, streakBucket, shareText } = await import("../src/logic.js");
+  assert.equal(editionDay(new Date("2026-10-22T14:59:59Z")), "2026-10-22");
+  assert.equal(editionDay(new Date("2026-10-22T15:00:00Z")), "2026-10-23");
+  assert.equal(editionDay(new Date("2026-10-22T00:30:00+09:00")), "2026-10-22");
+  assert.deepEqual([0,1,2,6,7,29,30,100].map(streakBucket),
+    ["0","1","2-6","2-6","7-29","7-29","30+","30+"]);
+  const text = shareText({ day: "2026-10-22", answers: ["JP","KR","US","CA","BR"],
+    correct: ["JP","US","US","CA","AR"], streakLabel: "🔥 3-day streak",
+    url: "https://daily.iamdenny.com/ko/" });
+  assert.equal(text, "Denny Daily · 2026-10-22\n🟩🟥🟩🟩🟥 3/5\n🔥 3-day streak\nhttps://daily.iamdenny.com/ko/");
+  assert(!/Japan|Korea|United|Canada|Argentina/.test(text));
+});

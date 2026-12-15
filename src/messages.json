@@ -239,12 +239,6 @@
     "ja": "毎日の国旗クイズと地域別練習",
     "es": "Quiz diario de banderas y práctica"
   },
-  "Five new flags each UTC day. Learn country names in your language and practice by region without changing your daily streak.": {
-    "en": "Five new flags each UTC day. Learn country names in your language and practice by region without changing your daily streak.",
-    "ko": "UTC 기준 매일 새 국기 5개로 나라 맞히기에 도전하고 연속 기록을 쌓으세요. 지역별 국기 연습은 연속 기록에 영향 없이 할 수 있습니다.",
-    "ja": "UTC基準で毎日5つの国旗に挑戦。自分の言語で国名を学び、連続記録に影響せず地域別に練習できます。",
-    "es": "Cinco banderas cada día UTC. Aprende los nombres en tu idioma y practica por región sin cambiar tu racha diaria."
-  },
   "Compare countries, planets & heights": {
     "en": "Compare countries, planets & heights",
     "ko": "나라·행성·높이 비교",
@@ -448,12 +442,6 @@
     "ko": "오늘의 국기 퀴즈",
     "ja": "今日の国旗クイズ",
     "es": "Reto diario de banderas"
-  },
-  "New each day · 00:00 UTC": {
-    "en": "New each day · 00:00 UTC",
-    "ko": "매일 갱신 · UTC 00:00",
-    "ja": "毎日更新・UTC 00:00",
-    "es": "Nuevo cada día · 00:00 UTC"
   },
   "Challenge progress": {
     "en": "Challenge progress",
@@ -1786,5 +1774,23 @@
     "ko": "대표 국기 연습",
     "ja": "おすすめ国旗練習",
     "es": "Práctica de banderas destacada"
+  },
+  "Five new flags each day at midnight Korea time. Learn country names in your language and practice by region without changing your daily streak.": {
+    "en": "Five new flags each day at midnight Korea time. Learn country names in your language and practice by region without changing your daily streak.",
+    "ko": "한국 시간 자정마다 새 국기 5개로 나라 맞히기에 도전하고 연속 기록을 쌓으세요. 지역별 국기 연습은 연속 기록에 영향 없이 할 수 있습니다.",
+    "ja": "韓国時間の午前0時に毎日5つの国旗に挑戦。自分の言語で国名を学び、連続記録に影響せず地域別に練習できます。",
+    "es": "Cinco banderas nuevas cada día a medianoche, hora de Corea. Aprende los nombres en tu idioma y practica por región sin cambiar tu racha diaria."
+  },
+  "New each day · 00:00 KST": {
+    "en": "New each day · 00:00 KST",
+    "ko": "매일 갱신 · 한국 시간 00:00",
+    "ja": "毎日更新・韓国時間 00:00",
+    "es": "Nuevo cada día · 00:00 KST"
+  },
+  "🔥 {streak}-day streak": {
+    "en": "🔥 {streak}-day streak",
+    "ko": "🔥 {streak}일 연속 기록",
+    "ja": "🔥 {streak}日連続記録",
+    "es": "🔥 Racha de {streak} días"
   }
 }

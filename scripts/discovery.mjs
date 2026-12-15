@@ -167,10 +167,10 @@ const content = {
           "¿La práctica cambia mi racha?"
         ],
         [
-          "No. Practice rounds are separate from the daily challenge. Complete all five daily questions to count that day. The date changes at 00:00 UTC, which may differ from your local midnight.",
-          "아니요. 연습 라운드와 일일 도전은 별개입니다. 오늘의 문제 5개를 모두 풀어야 그날이 기록됩니다. 날짜는 UTC 0시에 바뀌므로 현지 자정과 다를 수 있습니다.",
-          "いいえ。練習と毎日の挑戦は別です。毎日の5問を完了するとその日が記録されます。日付はUTC午前0時に変わり、現地の深夜とは異なる場合があります。",
-          "No. La práctica es independiente del reto diario. Completa las cinco preguntas diarias para contar ese día. La fecha cambia a las 00:00 UTC, no necesariamente a tu medianoche."
+          "No. Practice rounds are separate from the daily challenge. Complete all five daily questions to count that day. The date changes at midnight Korea time (15:00 UTC), which may differ from your local midnight.",
+          "아니요. 연습 라운드와 일일 도전은 별개입니다. 오늘의 문제 5개를 모두 풀어야 그날이 기록됩니다. 날짜는 한국 시간 자정에 바뀌므로 현지 자정과 다를 수 있습니다.",
+          "いいえ。練習と毎日の挑戦は別です。毎日の5問を完了するとその日が記録されます。日付は韓国時間の午前0時に変わり、現地の深夜とは異なる場合があります。",
+          "No. La práctica es independiente del reto diario. Completa las cinco preguntas diarias para contar ese día. La fecha cambia a medianoche, hora de Corea (15:00 UTC), no necesariamente a tu medianoche."
         ]
       ],
       [
