@@ -905,3 +905,7 @@ textarea:focus-visible {
 .privacy-actions [data-consent-customize] {
   grid-column: 1 / -1;
 }
+
+footer { flex-wrap: wrap; }
+.sister-sites { flex-basis: 100%; flex-wrap: wrap; gap: 8px 18px; font-size: 13px; }
+.sister-sites span { font-weight: 700; }

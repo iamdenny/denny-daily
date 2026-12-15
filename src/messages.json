@@ -235,13 +235,13 @@
   },
   "Daily flag quiz & practice": {
     "en": "Daily flag quiz & practice",
-    "ko": "매일 국기 퀴즈와 지역별 연습",
+    "ko": "매일 국기 퀴즈 — 나라 맞히기와 국기 연습",
     "ja": "毎日の国旗クイズと地域別練習",
     "es": "Quiz diario de banderas y práctica"
   },
   "Five new flags each UTC day. Learn country names in your language and practice by region without changing your daily streak.": {
     "en": "Five new flags each UTC day. Learn country names in your language and practice by region without changing your daily streak.",
-    "ko": "UTC 기준 매일 새 국기 5개에 도전하세요. 내 언어로 나라 이름을 익히고, 연속 기록에 영향 없이 지역별로 연습할 수 있습니다.",
+    "ko": "UTC 기준 매일 새 국기 5개로 나라 맞히기에 도전하고 연속 기록을 쌓으세요. 지역별 국기 연습은 연속 기록에 영향 없이 할 수 있습니다.",
     "ja": "UTC基準で毎日5つの国旗に挑戦。自分の言語で国名を学び、連続記録に影響せず地域別に練習できます。",
     "es": "Cinco banderas cada día UTC. Aprende los nombres en tu idioma y practica por región sin cambiar tu racha diaria."
   },
@@ -1780,5 +1780,11 @@
     "ko": "세계 복습 100 · 리투아니아 / 트리니다드 토바고 / 나이지리아 / 덴마크 / 바누아투",
     "ja": "世界の復習 100 · リトアニア / トリニダード・トバゴ / ナイジェリア / デンマーク / バヌアツ",
     "es": "Repaso mundial 100 · Lituania / Trinidad y Tobago / Nigeria / Dinamarca / Vanuatu"
+  },
+  "Featured flag practice": {
+    "en": "Featured flag practice",
+    "ko": "대표 국기 연습",
+    "ja": "おすすめ国旗練習",
+    "es": "Práctica de banderas destacada"
   }
 }
