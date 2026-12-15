@@ -26,7 +26,7 @@ GA measurement IDs and public verification records are not credentials. Never ad
 
 ## Implemented workflows
 
-A five-flag daily challenge with UTC boundaries, browser-local streaks, regional practice and five-flag review decks. The practice pool contains 192 countries; the daily challenge retains its separate 40-country pool. Loading reserves quiz space, progress is announced, and consented quiz milestones exclude answers.
+A five-flag daily challenge with Korea-time (00:00 KST) boundaries, browser-local streaks, regional practice and five-flag review decks. The practice pool contains 192 countries; daily editions before 2027-01-01 use the original 40-country pool and seed algorithm exactly as before, and from 2027-01-01 the daily challenge draws from all 192 in familiarity tiers (weekdays 2 familiar + 2 intermediate + 1 less familiar, weekends 1 + 2 + 2). Flags are vendored SVG images (src/flags, flag-icons, MIT) so they render identically on Windows, where flag emoji fall back to letter codes. Loading reserves quiz space, progress is announced, and consented quiz milestones exclude answers.
 
 Owned-service artwork promotes Games, Everyday Tools and MODU TT. Interactive content precedes the paid ad placement on narrow screens.
 

@@ -68,3 +68,29 @@ console.log("Reciprocal hreflang and localized canonical audit passed");
 const { activities } = JSON.parse(await readFile("dist/activity-manifest.json", "utf8"));
 assert(activities.length === 300, "50 unique activities, excluding translations");
 assert.equal(new Set(activities).size, activities.length);
+
+// A focus pack's first question is always its focus flag, so the page
+// title and meta/OG descriptions (the search snippet) must not name that
+// country or its code in any language. The learning section below the
+// quiz may still name it for review.
+const { focusPacks } = await import("../src/packs.js");
+for (const pack of focusPacks)
+  for (const lang of ["en", "ko", "ja", "es"]) {
+    const path = (lang === "en" ? "/" : `/${lang}/`) + `practice/${pack.id}/`;
+    const html = await readFile("dist" + path + "index.html", "utf8");
+    const snippet = [
+      html.match(/<title>(.*?)<\/title>/)?.[1],
+      html.match(/<meta name="description" content="([^"]*)"/)?.[1],
+      html.match(/<meta property="og:title" content="([^"]*)"/)?.[1],
+      html.match(/<meta property="og:description" content="([^"]*)"/)?.[1],
+    ].join(" ");
+    const name = new Intl.DisplayNames([lang], { type: "region" }).of(pack.focusCode);
+    assert(!snippet.includes(name), `${path} snippet spoils ${name}`);
+    assert(!new RegExp(`\\b${pack.focusCode}\\b`).test(snippet), `${path} snippet spoils ${pack.focusCode}`);
+  }
+console.log("Focus-page spoiler audit passed");
+
+// About/llms copy must describe Denny Daily, not another Denny service.
+const about = await readFile("dist/about/index.html", "utf8");
+assert(!about.includes("Comparisons cite"), "about page carries Compare copy");
+assert(!(await readFile("dist/llms.txt", "utf8")).includes("Generated comparisons"), "llms.txt carries Compare copy");

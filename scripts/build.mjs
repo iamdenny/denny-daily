@@ -81,7 +81,7 @@ const compareHow =
 const practiceHow =
   "Five questions are drawn from this group. Each has four choices from the same group. Review the names and flags below, then try a new round.";
 const practiceNote =
-  "Country names are localized. Flag emoji appearance depends on your device. Practice rounds do not save scores or change daily progress.";
+  "Country names are localized. Flags are shown as images, so they look the same on every device, including Windows. Practice rounds do not save scores or change daily progress.";
 function catalog(lang) {
   const t = trans(lang),
     out = [];
@@ -131,17 +131,29 @@ function catalog(lang) {
   }
   if (s.slug === "daily")
     for (const pack of packs) {
-      const pool = pack.codes ? daily.practiceCountries.filter(c => pack.codes.includes(c[0])) : daily.countries;
+      // World practice uses the full 192-country pool (see app.js).
+      const pool = pack.codes ? daily.practiceCountries.filter(c => pack.codes.includes(c[0])) : daily.expandedDailyCountries;
+      // A focus pack's first question is always its focus flag, so its
+      // title/description (also used for cards, OG tags and llms.txt)
+      // must not name that country; a stable number keeps titles unique.
+      // The learning section below the quiz still names it for review.
+      const focusNumber = pack.focusCode
+        ? String(daily.practiceCountries.findIndex(c => c[0] === pack.focusCode) + 1).padStart(3, "0")
+        : null;
       out.push({
         path: `practice/${pack.id}/`,
         group: pack.region || pack.id,
-        title: t("{region} flag practice", { region: pack.focusCode ? new Intl.DisplayNames([lang], { type: "region" }).of(pack.focusCode) : t(pack.name) }),
-        desc: t(
-          pack.focusCode ? "Learn the flag of {region}, then practice it alongside other flags in a five-question quiz." : "Learn {n} country flags from {region}, then answer five questions with localized country names. Play again with a new selection.",
-          { region: pack.focusCode ? new Intl.DisplayNames([lang], { type: "region" }).of(pack.focusCode) : t(pack.name), n: pool.length },
-        ),
+        title: pack.focusCode
+          ? t("Flag practice No. {n}", { n: focusNumber })
+          : t("{region} flag practice", { region: t(pack.name) }),
+        desc: pack.focusCode
+          ? t("Focus flag quiz No. {n}: guess the first flag in a five-question quiz, then check the answer below and practice alongside four other flags.", { n: focusNumber })
+          : t(
+              "Learn {n} country flags from {region}, then answer five questions with localized country names. Play again with a new selection.",
+              { region: t(pack.name), n: pool.length },
+            ),
         preset: { pack: pack.id },
-        body: `${pack.focusCode ? `<section class="focus-flag"><span class="learning-flag" aria-hidden="true">${daily.emoji(pack.focusCode)}</span><h2>${esc(new Intl.DisplayNames([lang],{type:"region"}).of(pack.focusCode))}</h2><p>${t("This flag is always the first question. Learn its name, then test it alongside four other flags from the practice pool.")}</p><p>${t("Region code")}: <strong>${pack.focusCode}</strong> · <a href="https://www.unicode.org/emoji/charts/emoji-list.html">Unicode / CLDR</a></p></section>` : ""}<h2>${t("Countries in this pack")}</h2><ul class="flag-catalog">${pool.map((c) => `<li><span aria-hidden="true">${daily.emoji(c[0])}</span> ${esc(new Intl.DisplayNames([lang], { type: "region" }).of(c[0]))}</li>`).join("")}</ul><h2>${t("How it works")}</h2><p>${t(practiceHow)}</p><p>${t(practiceNote)}</p>`,
+        body: `${pack.focusCode ? `<section class="focus-flag"><span class="learning-flag" aria-hidden="true"><img src="${daily.flagSrc(pack.focusCode)}" alt="" width="160" height="120" loading="lazy" decoding="async"></span><h2>${esc(new Intl.DisplayNames([lang],{type:"region"}).of(pack.focusCode))}</h2><p>${t("This flag is always the first question. Learn its name, then test it alongside four other flags from the practice pool.")}</p><p>${t("Region code")}: <strong>${pack.focusCode}</strong> · <a href="https://www.unicode.org/emoji/charts/emoji-list.html">Unicode / CLDR</a></p></section>` : ""}<h2>${t("Countries in this pack")}</h2><ul class="flag-catalog">${pool.map((c) => `<li><img class="catalog-flag" src="${daily.flagSrc(c[0])}" alt="" width="40" height="30" loading="lazy" decoding="async"> ${esc(new Intl.DisplayNames([lang], { type: "region" }).of(c[0]))}</li>`).join("")}</ul><h2>${t("How it works")}</h2><p>${t(practiceHow)}</p><p>${t(practiceNote)}</p>`,
       });
     }
   if (s.slug === "compare")
@@ -320,10 +332,10 @@ for (const lang of langs) {
   await emit(
     lang,
     "about/",
-    t("About these tools"),
+    t("About Denny Daily"),
     t(descKey),
-    hero(t("About these tools"), t("Free tools. No account required.")) +
-      `<article class="info"><p>${t("Independent tools by Denny Lim. No account is required. Activities run in your browser. Source code and issue tracking are public; do not put private information in public issues.")}</p><p>${t("Guides describe implemented behavior. Comparisons cite measurement definitions and sources. Localized pages keep the same underlying data and functionality. Corrections are welcome through the repository.")}</p><a href="https://github.com/iamdenny/denny-${s.slug}/issues">GitHub Issues</a></article>`,
+    hero(t("About Denny Daily"), t("Free tools. No account required.")) +
+      `<article class="info"><p>${t("Independent tools by Denny Lim. No account is required. Activities run in your browser. Source code and issue tracking are public; do not put private information in public issues.")}</p><p>${t("Guides describe implemented behavior. The daily edition changes at midnight Korea time, and everyone gets the same five flags that day. Practice rounds never change your daily streak. Country names follow Unicode CLDR in each language. Corrections are welcome through the repository.")}</p><a href="https://github.com/iamdenny/denny-${s.slug}/issues">GitHub Issues</a></article>`,
   );
   const privacy = [
     [
@@ -388,7 +400,7 @@ await writeFile(
     .map((p) => `- [${p.title}](${p.url})`)
     .join(
       "\n",
-    )}\n\nGenerated comparisons use stated reference measurements, not maps or volumes. This file is a navigation aid, not a guarantee of AI citation.\n`,
+    )}\n\n${s.slug === "daily" ? "The daily edition changes at midnight Korea time and is the same five flags for everyone that day; practice pages list their flags below the quiz for review." : "Generated comparisons use stated reference measurements, not maps or volumes."} This file is a navigation aid, not a guarantee of AI citation.\n`,
 );
 await writeFile(
   "dist/ads.txt",

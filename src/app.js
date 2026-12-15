@@ -1,8 +1,29 @@
 import { packs } from "./packs.js";
 import { t, locale, country, preset } from "./i18n.js";
-import { challenge, emoji, editionDay, validAnswers, stats, streakBucket, shareText } from "./logic.js";
+import { challenge, emoji, editionDay, validAnswers, stats, streakBucket, shareText, flagSrc, expandedDailyCountries } from "./logic.js";
 const practice = packs.find((p) => p.id === preset.pack);
-const makeChallenge = (day) => challenge(day, practice?.codes, practice?.focusCode);
+// World practice (codes: null) uses the full 192-country pool right away;
+// only the daily edition is date-gated, to keep past editions unchanged.
+const practiceCodes = practice
+  ? (practice.codes ?? expandedDailyCountries.map((c) => c[0]))
+  : null;
+const makeChallenge = (day) => challenge(day, practiceCodes, practice?.focusCode);
+// SVG flag image (Windows shows flag emoji as letter codes, which would
+// give away the answer). Alt text stays empty so it cannot spoil either;
+// the emoji is only a fallback if the image itself fails to load.
+function flagImage(code, className) {
+  const img = document.createElement("img");
+  img.src = flagSrc(code);
+  img.alt = "";
+  img.className = className;
+  img.decoding = "async";
+  img.addEventListener(
+    "error",
+    () => img.replaceWith(document.createTextNode(emoji(code))),
+    { once: true },
+  );
+  return img;
+}
 const $ = (s) => document.querySelector(s),
   key = "denny-daily-v1";
 let day = editionDay(),
@@ -81,7 +102,11 @@ function render() {
     $("#review").replaceChildren(
       ...questions.map((q, i) => {
         const p = document.createElement("p");
-        p.textContent = `${state.answers[i] === q.country[0] ? "✓" : "○"} ${emoji(q.country[0])} ${country(q.country[0], q.country[1])}`;
+        p.append(
+          `${state.answers[i] === q.country[0] ? "✓" : "○"} `,
+          flagImage(q.country[0], "review-flag"),
+          ` ${country(q.country[0], q.country[1])}`,
+        );
         return p;
       }),
     );
@@ -89,7 +114,10 @@ function render() {
     const index = reveal ? n - 1 : n,
       q = questions[index];
     $("#question").textContent = t("Question {n} of 5", { n: index + 1 });
-    $("#flag").textContent = emoji(q.country[0]);
+    $("#flag").replaceChildren(flagImage(q.country[0], "flag-img"));
+    // Warm the next flag so it appears without a wait.
+    if (index + 1 < questions.length)
+      new Image().src = flagSrc(questions[index + 1].country[0]);
     $("#answers").replaceChildren(
       ...q.options.map((c) => {
         const b = document.createElement("button");

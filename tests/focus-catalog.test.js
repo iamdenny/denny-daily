@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { packs, focusPacks } from '../src/packs.js';
-import { challenge, countries, practiceCountries } from '../src/logic.js';
+import { challenge, countries, practiceCountries, expandedDailyCountries, flagSrc } from '../src/logic.js';
+import { existsSync } from 'node:fs';
 test('300 unique practice activities, focus flag always appears first with valid distinct choices', () => {
  assert.ok(packs.length===300);
  assert.equal(new Set(packs.map(p=>p.id)).size,packs.length);
@@ -19,4 +20,13 @@ test('300 unique practice activities, focus flag always appears first with valid
   }
  }
  for (const q of challenge('2026-10-23')) assert.ok(countries.some(c=>c[0]===q.country[0]));
+});
+test('expanded daily pool covers at least 120 countries and every flag has a vendored SVG', () => {
+ assert.ok(expandedDailyCountries.length >= 120);
+ // Windows renders flag emoji as letter codes, so each country needs a
+ // same-origin SVG image instead of an emoji or external CDN asset.
+ for (const [code] of practiceCountries) {
+  assert.equal(flagSrc(code), `/flags/${code.toLowerCase()}.svg`);
+  assert.ok(existsSync(new URL(`../src/flags/${code.toLowerCase()}.svg`, import.meta.url)), code);
+ }
 });

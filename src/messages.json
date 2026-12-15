@@ -617,12 +617,6 @@
     "ja": "このグループから5問を出題し、4つの選択肢も同じグループから選びます。下の国旗と名前を確認してから挑戦しましょう。",
     "es": "Se eligen cinco preguntas de este grupo, con cuatro opciones del mismo grupo. Repasa los nombres y banderas y prueba otra ronda."
   },
-  "Country names are localized. Flag emoji appearance depends on your device. Practice rounds do not save scores or change daily progress.": {
-    "en": "Country names are localized. Flag emoji appearance depends on your device. Practice rounds do not save scores or change daily progress.",
-    "ko": "국가 이름은 선택 언어로 표시됩니다. 국기 이모지 모양은 기기에 따라 다릅니다. 연습 점수는 저장하지 않으며 일일 기록을 변경하지 않습니다.",
-    "ja": "国名は選択した言語で表示します。国旗絵文字の見た目は端末によって異なります。練習スコアは保存せず、日次記録も変更しません。",
-    "es": "Los nombres se muestran en tu idioma. Los emoji dependen del dispositivo. La práctica no guarda puntuaciones ni modifica el progreso diario."
-  },
   "Size comparison": {
     "en": "Size comparison",
     "ko": "크기 비교",
@@ -1073,23 +1067,11 @@
     "ja": "{region}の国旗{n}個を学び、選択した言語で5問に挑戦。新しい組み合わせで何度でも練習できます。",
     "es": "Aprende {n} banderas de {region} y responde cinco preguntas con nombres en tu idioma. Repite con una selección nueva."
   },
-  "About these tools": {
-    "en": "About these tools",
-    "ko": "서비스 소개",
-    "ja": "このツールについて",
-    "es": "Acerca de estas herramientas"
-  },
   "Independent tools by Denny Lim. No account is required. Activities run in your browser. Source code and issue tracking are public; do not put private information in public issues.": {
     "en": "Independent tools by Denny Lim. No account is required. Activities run in your browser. Source code and issue tracking are public; do not put private information in public issues.",
     "ko": "Denny Lim이 운영하는 독립 서비스입니다. 가입 없이 브라우저에서 이용할 수 있습니다. 소스 코드와 이슈는 공개되어 있으니 문의에 개인정보를 넣지 마세요.",
     "ja": "Denny Limによる独立サービスです。登録不要でブラウザー上で動きます。コードと課題管理は公開されているため、個人情報は書き込まないでください。",
     "es": "Herramientas independientes de Denny Lim, sin cuenta y ejecutadas en tu navegador. El código y las incidencias son públicos; no incluyas información privada."
-  },
-  "Guides describe implemented behavior. Comparisons cite measurement definitions and sources. Localized pages keep the same underlying data and functionality. Corrections are welcome through the repository.": {
-    "en": "Guides describe implemented behavior. Comparisons cite measurement definitions and sources. Localized pages keep the same underlying data and functionality. Corrections are welcome through the repository.",
-    "ko": "가이드는 실제 기능을 설명합니다. 비교에는 측정 정의와 출처를 표시합니다. 언어별 페이지는 같은 데이터와 기능을 사용합니다. 오류는 저장소에 제보해 주세요.",
-    "ja": "ガイドは実装済みの動作を説明します。比較には測定定義と出典を記載し、各言語で同じデータと機能を使います。訂正はリポジトリへお願いします。",
-    "es": "Las guías describen funciones reales. Las comparaciones citan definiciones y fuentes. Cada idioma usa los mismos datos y funciones. Puedes proponer correcciones en el repositorio."
   },
   "Your input and progress": {
     "en": "Your input and progress",
@@ -1150,12 +1132,6 @@
     "ko": "콘텐츠 검색",
     "ja": "コンテンツを検索",
     "es": "Buscar actividades"
-  },
-  "Learn the flag of {region}, then practice it alongside other flags in a five-question quiz.": {
-    "en": "Learn the flag of {region}, then practice it alongside other flags in a five-question quiz.",
-    "ko": "{region} 국기를 익힌 뒤 다른 국기와 함께 5문제 퀴즈로 연습하세요.",
-    "ja": "{region}の旗を覚えてから、ほかの旗と一緒に5問のクイズで練習しましょう。",
-    "es": "Aprende la bandera de {region} y practícala junto a otras banderas en un cuestionario de cinco preguntas."
   },
   "From the same maker": {
     "en": "From the same maker",
@@ -1792,5 +1768,35 @@
     "ko": "🔥 {streak}일 연속 기록",
     "ja": "🔥 {streak}日連続記録",
     "es": "🔥 Racha de {streak} días"
+  },
+  "Flag practice No. {n}": {
+    "en": "Flag practice No. {n}",
+    "ko": "국기 연습 {n}번",
+    "ja": "国旗練習 No.{n}",
+    "es": "Práctica de banderas n.º {n}"
+  },
+  "Focus flag quiz No. {n}: guess the first flag in a five-question quiz, then check the answer below and practice alongside four other flags.": {
+    "en": "Focus flag quiz No. {n}: guess the first flag in a five-question quiz, then check the answer below and practice alongside four other flags.",
+    "ko": "집중 국기 퀴즈 {n}번: 5문제 중 첫 국기를 먼저 맞혀본 뒤, 아래에서 정답을 확인하고 다른 국기 4개와 함께 연습하세요.",
+    "ja": "注目の国旗クイズ No.{n}：5問のうち最初の国旗をまず当ててから、下で答えを確認し、ほかの4つの国旗と一緒に練習しましょう。",
+    "es": "Cuestionario de bandera en foco n.º {n}: adivina la primera bandera de un cuestionario de cinco preguntas, comprueba la respuesta abajo y practica junto a otras cuatro banderas."
+  },
+  "Country names are localized. Flags are shown as images, so they look the same on every device, including Windows. Practice rounds do not save scores or change daily progress.": {
+    "en": "Country names are localized. Flags are shown as images, so they look the same on every device, including Windows. Practice rounds do not save scores or change daily progress.",
+    "ko": "국가 이름은 선택 언어로 표시됩니다. 국기는 이미지로 표시되어 Windows를 포함해 모든 기기에서 같은 모습으로 보입니다. 연습 점수는 저장하지 않으며 일일 기록을 변경하지 않습니다.",
+    "ja": "国名は選択した言語で表示します。国旗は画像で表示するため、Windowsを含むすべての端末で同じ見た目になります。練習スコアは保存せず、日次記録も変更しません。",
+    "es": "Los nombres se muestran en tu idioma. Las banderas se muestran como imágenes, así se ven igual en todos los dispositivos, incluido Windows. La práctica no guarda puntuaciones ni modifica el progreso diario."
+  },
+  "About Denny Daily": {
+    "en": "About Denny Daily",
+    "ko": "Denny Daily 소개",
+    "ja": "Denny Dailyについて",
+    "es": "Acerca de Denny Daily"
+  },
+  "Guides describe implemented behavior. The daily edition changes at midnight Korea time, and everyone gets the same five flags that day. Practice rounds never change your daily streak. Country names follow Unicode CLDR in each language. Corrections are welcome through the repository.": {
+    "en": "Guides describe implemented behavior. The daily edition changes at midnight Korea time, and everyone gets the same five flags that day. Practice rounds never change your daily streak. Country names follow Unicode CLDR in each language. Corrections are welcome through the repository.",
+    "ko": "가이드는 실제 기능을 설명합니다. 일일 도전은 한국 시간 자정에 바뀌며, 그날은 모두가 같은 국기 5개를 풉니다. 연습 라운드는 일일 연속 기록을 바꾸지 않습니다. 국가 이름은 언어별 Unicode CLDR 표기를 따릅니다. 오류는 저장소에 제보해 주세요.",
+    "ja": "ガイドは実装済みの動作を説明します。毎日の挑戦は韓国時間の午前0時に切り替わり、その日は全員が同じ5つの国旗に挑戦します。練習ラウンドで連続記録は変わりません。国名は各言語のUnicode CLDR表記に従います。訂正はリポジトリへお願いします。",
+    "es": "Las guías describen funciones reales. El reto diario cambia a medianoche, hora de Corea, y ese día todo el mundo recibe las mismas cinco banderas. La práctica no modifica tu racha diaria. Los nombres de países siguen Unicode CLDR en cada idioma. Puedes proponer correcciones en el repositorio."
   }
 }

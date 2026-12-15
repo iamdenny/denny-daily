@@ -181,10 +181,10 @@ const content = {
           "¿Dónde se guardan las puntuaciones?"
         ],
         [
-          "Daily progress is stored in this browser. Clearing site data, switching devices or private browsing can lose the record. Practice does not update the daily score. Flag emoji artwork can vary by device.",
-          "일일 진행 상황은 이 브라우저에 저장됩니다. 사이트 데이터 삭제, 기기 변경, 시크릿 모드에서는 기록이 유지되지 않을 수 있습니다. 연습은 일일 점수를 바꾸지 않으며 국기 이모지 모양은 기기에 따라 다릅니다.",
-          "毎日の進捗はこのブラウザに保存されます。データ削除・端末変更・プライベート閲覧で失われる場合があります。練習は日次スコアを更新せず、旗の絵柄は端末によって異なります。",
-          "El progreso diario se guarda en este navegador. Borrar datos, cambiar de dispositivo o usar navegación privada puede perderlo. La práctica no modifica la puntuación diaria. Los emojis varían según el dispositivo."
+          "Daily progress is stored in this browser. Clearing site data, switching devices or private browsing can lose the record. Practice does not update the daily score. Flags are shown as images, so they look the same on every device, including Windows.",
+          "일일 진행 상황은 이 브라우저에 저장됩니다. 사이트 데이터 삭제, 기기 변경, 시크릿 모드에서는 기록이 유지되지 않을 수 있습니다. 연습은 일일 점수를 바꾸지 않으며 국기는 이미지로 표시되어 Windows에서도 같은 모습으로 보입니다.",
+          "毎日の進捗はこのブラウザに保存されます。データ削除・端末変更・プライベート閲覧で失われる場合があります。練習は日次スコアを更新せず、国旗は画像で表示するため、Windowsでも同じ見た目になります。",
+          "El progreso diario se guarda en este navegador. Borrar datos, cambiar de dispositivo o usar navegación privada puede perderlo. La práctica no modifica la puntuación diaria. Las banderas se muestran como imágenes, así se ven igual también en Windows."
         ]
       ]
     ]
