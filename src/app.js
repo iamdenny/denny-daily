@@ -178,6 +178,15 @@ $("#share").addEventListener("click", async () => {
         : "",
     url: location.origin + location.pathname,
   });
+  const url = location.origin + location.pathname;
+  if (navigator.share) {
+    try {
+      await navigator.share({ title: document.title, text, url });
+      return;
+    } catch (error) {
+      if (error?.name === "AbortError") return;
+    }
+  }
   try {
     await navigator.clipboard.writeText(text);
     $("#share-status").textContent = t("Score copied. Send it to a friend!");
