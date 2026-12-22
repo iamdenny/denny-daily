@@ -1798,5 +1798,17 @@
     "ko": "가이드는 실제 기능을 설명합니다. 일일 도전은 한국 시간 자정에 바뀌며, 그날은 모두가 같은 국기 5개를 풉니다. 연습 라운드는 일일 연속 기록을 바꾸지 않습니다. 국가 이름은 언어별 Unicode CLDR 표기를 따릅니다. 오류는 저장소에 제보해 주세요.",
     "ja": "ガイドは実装済みの動作を説明します。毎日の挑戦は韓国時間の午前0時に切り替わり、その日は全員が同じ5つの国旗に挑戦します。練習ラウンドで連続記録は変わりません。国名は各言語のUnicode CLDR表記に従います。訂正はリポジトリへお願いします。",
     "es": "Las guías describen funciones reales. El reto diario cambia a medianoche, hora de Corea, y ese día todo el mundo recibe las mismas cinco banderas. La práctica no modifica tu racha diaria. Los nombres de países siguen Unicode CLDR en cada idioma. Puedes proponer correcciones en el repositorio."
+  },
+  "Free World Flag Quiz – Guess the Country Daily": {
+    "en": "Free World Flag Quiz – Guess the Country Daily",
+    "ko": "무료 세계 국기 퀴즈 – 매일 나라 맞히기 게임",
+    "ja": "無料 世界の国旗クイズ – 毎日国名当てゲーム",
+    "es": "Quiz gratis de banderas del mundo – Adivina el país cada día"
+  },
+  "Play a free world flag quiz with 5 new flags every day. Guess the country, build your streak, and practice 192 flags by region — no sign-up needed.": {
+    "en": "Play a free world flag quiz with 5 new flags every day. Guess the country, build your streak, and practice 192 flags by region — no sign-up needed.",
+    "ko": "무료 세계 국기 퀴즈: 매일 새 국기 5개로 나라 맞히기에 도전하고 연속 기록을 쌓으세요. 192개국 국기를 지역별로 연습할 수 있고 가입은 필요 없습니다.",
+    "ja": "無料の世界の国旗クイズ。毎日新しい国旗5問で国名当てに挑戦し、連続記録を伸ばそう。192か国の国旗を地域別に練習でき、登録不要。",
+    "es": "Juega gratis al quiz de banderas del mundo: 5 banderas nuevas cada día, adivina el país, mantén tu racha y practica 192 banderas por región sin registrarte."
   }
 }

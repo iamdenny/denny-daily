@@ -27,14 +27,14 @@ const categories =
   s.slug === "compare" ? (await import("../src/data.js")).categories : {};
 const titleKey = {
   print: "Free printable activities",
-  daily: "Daily flag quiz & practice",
+  daily: "Free World Flag Quiz – Guess the Country Daily",
   compare: "Compare countries, planets & heights",
 }[s.slug];
 const descKey = {
   print:
     "Make bingo cards, solvable mazes and English word searches. Customize, share and print in your browser.",
   daily:
-    "Five new flags each day at midnight Korea time. Learn country names in your language and practice by region without changing your daily streak.",
+    "Play a free world flag quiz with 5 new flags every day. Guess the country, build your streak, and practice 192 flags by region — no sign-up needed.",
   compare:
     "Explore sourced measurements with proportional shapes, exact ratios and downloadable SVG images. Choose a pair or enter your own reference.",
 }[s.slug];
