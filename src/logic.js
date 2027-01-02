@@ -76,6 +76,13 @@ export function utcDay(date = new Date()) {
 export function editionDay(date = new Date()) {
   return utcDay(new Date(date.getTime() + 9 * 3600000));
 }
+// Milliseconds until the next edition (midnight KST), for the result-screen
+// countdown that gives finishers a concrete reason to come back tomorrow.
+export function msUntilNextEdition(date = new Date()) {
+  const kst = new Date(date.getTime() + 9 * 3600000);
+  const next = Date.UTC(kst.getUTCFullYear(), kst.getUTCMonth(), kst.getUTCDate() + 1);
+  return next - kst.getTime();
+}
 export function streakBucket(streak) {
   if (!Number.isInteger(streak) || streak <= 0) return "0";
   if (streak === 1) return "1";

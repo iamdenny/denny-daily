@@ -1810,5 +1810,17 @@
     "ko": "무료 세계 국기 퀴즈: 매일 새 국기 5개로 나라 맞히기에 도전하고 연속 기록을 쌓으세요. 192개국 국기를 지역별로 연습할 수 있고 가입은 필요 없습니다.",
     "ja": "無料の世界の国旗クイズ。毎日新しい国旗5問で国名当てに挑戦し、連続記録を伸ばそう。192か国の国旗を地域別に練習でき、登録不要。",
     "es": "Juega gratis al quiz de banderas del mundo: 5 banderas nuevas cada día, adivina el país, mantén tu racha y practica 192 banderas por región sin registrarte."
+  },
+  "Your result card": {
+    "en": "Your result card",
+    "ko": "내 결과 카드",
+    "ja": "結果カード",
+    "es": "Tu tarjeta de resultado"
+  },
+  "Next five flags in {hours}h {minutes}m (00:00 KST).": {
+    "en": "Next five flags in {hours}h {minutes}m (00:00 KST).",
+    "ko": "다음 국기 5개까지 {hours}시간 {minutes}분 남았어요 (00:00 KST).",
+    "ja": "次の5つの国旗まであと{hours}時間{minutes}分（00:00 KST）。",
+    "es": "Las próximas cinco banderas en {hours}h {minutes}m (00:00 KST)."
   }
 }

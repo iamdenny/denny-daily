@@ -1274,3 +1274,17 @@ footer {
     transform: none;
   }
 }
+
+/* Result share card preview (2027-01-02): shows the exact share text. */
+.share-card {
+  white-space: pre-line;
+  text-align: left;
+  font-weight: 600;
+  line-height: 1.7;
+  background: var(--surface, #fff);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 16px 20px;
+  margin: 16px 0;
+  overflow-wrap: anywhere;
+}

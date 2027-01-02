@@ -1,6 +1,6 @@
 import { packs } from "./packs.js";
 import { t, locale, country, preset } from "./i18n.js";
-import { challenge, emoji, editionDay, validAnswers, stats, streakBucket, shareText, flagSrc, expandedDailyCountries } from "./logic.js";
+import { challenge, emoji, editionDay, validAnswers, stats, streakBucket, shareText, msUntilNextEdition, flagSrc, expandedDailyCountries } from "./logic.js";
 const practice = packs.find((p) => p.id === preset.pack);
 // World practice (codes: null) uses the full 192-country pool right away;
 // only the daily edition is date-gated, to keep past editions unchanged.
@@ -47,6 +47,18 @@ try {
     "Storage is unavailable. You can still play, but progress may not be saved.",
   );
 }
+function updateCountdown() {
+  const el = $("#next-countdown");
+  if (!el || practice) return;
+  const ms = msUntilNextEdition();
+  const hours = Math.floor(ms / 3600000);
+  const minutes = Math.floor((ms % 3600000) / 60000);
+  el.textContent = t("Next five flags in {hours}h {minutes}m (00:00 KST).", {
+    hours,
+    minutes,
+  });
+}
+setInterval(updateCountdown, 60000);
 function save() {
   if (practice) return;
   try {
@@ -99,6 +111,20 @@ function render() {
     $("#result-description").textContent = t(
       "Here are the places you visited today.",
     );
+    // Visible result card: exactly what sharing sends (pattern, score,
+    // streak, no answers), so the share button's payoff is obvious.
+    const streakNow = stats({ ...state.history, [day]: score }, day).streak;
+    const cardEl = $("#share-card"); if (cardEl) cardEl.textContent = shareText({
+      day,
+      answers: state.answers,
+      correct: questions.map((q) => q.country[0]),
+      streakLabel:
+        !practice && streakNow > 0
+          ? t("🔥 {streak}-day streak", { streak: streakNow })
+          : "",
+      url: location.origin + location.pathname,
+    });
+    updateCountdown();
     $("#review").replaceChildren(
       ...questions.map((q, i) => {
         const p = document.createElement("p");
